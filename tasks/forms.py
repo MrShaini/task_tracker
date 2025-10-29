@@ -1,5 +1,5 @@
-from django.forms import ModelForm, TextInput, Textarea, Select, DateInput
-from tasks.models import Task
+from django.forms import ModelForm, TextInput, Textarea, Select, DateInput, FileInput
+from tasks.models import Task, Comment
 
 
 class TaskForm(ModelForm):
@@ -14,4 +14,13 @@ class TaskForm(ModelForm):
             "status": Select(attrs={"class": "form-select", "required":True }),
             "prioryty": Select(attrs={"class": "form-select", "required":True }),
             "due_date": DateInput(attrs={"class": "form-control", "required":False, "type":"date" }),
+        }
+
+class CommentForm(ModelForm):
+    class Meta:
+        model = Comment
+        fields = ['content', 'media']
+        widgets = {
+            "content": Textarea(attrs={"class": "form-control", "placeholder": "Add a comment...", "required":True }),
+            "media": FileInput(),
         }

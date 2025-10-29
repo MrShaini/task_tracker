@@ -18,4 +18,19 @@
         <li class="list-group-item">{{ task.created_at|date:"d M Y" }}</li>
     </ul>
 </div>
+<div class="conntainer text-start my-3">
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ comment_form.as_p }}
+        <button type="submit" class="btn btn-outline-success">Додати коментар</button>
+    </form>
+<div class="container text-start my-3 border-3 border-dark">
+    <h2>Коментарі:</h2>
+    {% for comment in comments %}
+        <p>{{ comment.content }}</p>
+        {% if comment.media %}
+            <img src="{{ comment.media.url }}" alt="Зображення коментаря" style="max-width: 100%">
+        {% endif %}
+    {% endfor %}
+</div>
 {% endblock %}
