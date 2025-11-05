@@ -18,6 +18,21 @@ class TasksListView(ListView):
     template_name = 'tasks/tasks_list.html'
     ordering = ['-created_at']
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['filter_form'] = forms.TaskFilterForm(self.request.GET)
+        return context
+    
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        status = self.request.GET.get('status')
+        priority = self.request.GET.get('priority')
+        if status != "all":
+            queryset = queryset.filter(status=status)
+        if priority != "all":
+            queryset =queryset.filter(prioryty=priority)
+        return queryset
+
 class TasksCreateView(LoginRequiredMixin, CreateView):
     model = models.Task
     template_name = 'tasks/tasks_create.html'
@@ -60,7 +75,9 @@ class TasksDetailView(DetailView):
 class TasksDeleteView(LoginRequiredMixin, UserIsOwnerMixin, DeleteView):
     model = models.Task
     template_name = 'tasks/tasks_delete.html'
-    success_url = reverse_lazy('tasks-list')
+    success_url = reverse_lazy('tasks-list')\
+    
+
 
 
     

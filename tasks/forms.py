@@ -1,4 +1,4 @@
-from django.forms import ModelForm, TextInput, Textarea, Select, DateInput, FileInput
+from django.forms import ModelForm, Form, TextInput, Textarea, Select, DateInput, FileInput, ChoiceField
 from tasks.models import Task, Comment
 
 
@@ -24,3 +24,22 @@ class CommentForm(ModelForm):
             "content": Textarea(attrs={"class": "form-control", "placeholder": "Add a comment...", "required":True }),
             "media": FileInput(),
         }
+
+class TaskFilterForm(Form):
+    STATUS_CHOICES = [
+        ("all", "ALL"),
+        ("todo", "TO DO"),
+        ("in_progress", "IN PROGRESS"),
+        ("done", "DONE"),
+        ]
+    PRIORYTY_COICES = [
+        ("all", "ALL"),
+        ("low", "LOW"),
+        ("medium", "MEDIUM"),
+        ("high", "HIGH"),
+    ]
+
+    status = ChoiceField(choices=STATUS_CHOICES, required=False, label="Status", initial="all", widget=Select(attrs={"class": "form-control"}))
+    priority = ChoiceField(choices=PRIORYTY_COICES, required=False, label="Priority", initial="all", widget=Select(attrs={"class": "form-control"}))
+
+    

@@ -1,9 +1,25 @@
 {% extends 'base.html' %}
+{% load custom_tags %}
 {% block title %}Всі задачі{% endblock%}
 {% block content %}
-<div class="conntainer text-start my-3">
-    <a button type="button" class="btn btn-outline-success" href="{% url 'tasks-create' %}">Створити задачу</a>
+
+<div class="container my-3">
+    <div class="row align-items-center">
+        <div class="col-md-4">
+            <a type="button" class="btn btn-success" href="{% url 'tasks-create' %}">Створити задачу</a>
+        </div>
+        <div class="col-md-8">
+            <form method="GET" class="d-flex justify-content-end align-items-center gap-2">
+                {{filter_forml.status.label_tag}}
+                {{filter_form.status}}
+                {{filter_forml.priority.label_tag}}
+                {{filter_form.priority}}
+                <button type="submit" class="btn btn-primary">Фільтрувати</button>
+            </form>
+        </div>
+    </div>
 </div>
+
 {% for task in tasks %}
 <div class="row" mb-3>
     <div class="col-sm-6">
@@ -11,8 +27,8 @@
             <div class="card-body">
                 <h5 class="card-title"><a href="{% url 'tasks-detail' task.pk %}">{{ task.name }}</a></h5>
                 <p class="card-text">{{ task.description }}</p>
-                <span> class="badge text-bg-primary>{{ task.get_status_display }}</span>
-                <span> class="badge text-bg-primary>{{ task.get_priority_display }}</span>
+                <span class="badge text-bg-primary">{{ task.get_status_display }}</span>
+                <span class="badge text-bg-primary">{{ task.get_prioryty_display }}</span>
                 {% if task.due_date %}
                 <p>Дедлайн: {{ task.due_date|date:"d M Y"}}</p>
                 {% endif %}

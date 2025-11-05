@@ -7,4 +7,5 @@ urlpatterns = [
     path('tasks/<int:pk>/', TasksDetailView.as_view(), name='tasks-detail'),
     path('tasks/update/<int:pk>/', TasksUpdateView.as_view(), name='tasks-update'),
     path('tasks/delete/<int:pk>/', TasksDeleteView.as_view(), name='tasks-delete'),
+    path('', TasksListView.as_view(), name='tasks-list'),
 ]
