@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load custom_tags %}
 {% block title %}Задача {{task.name}}{% endblock%}
 {% block content %}
 <div class="conntainer text-start my-3">
@@ -10,12 +11,13 @@
     <ul class="list-group list-group-flush">
         <li class="list-group-item"><b>{{ task.name }}</b></li>
         <li class="list-group-item">{{ task.description }}</li>
-        <li class="list-group-item">{{ task.status }}</li>
-        <li class="list-group-item">{{ task.priority }}</li>
+        <li class="list-group-item">{{ task.get_status_display }}</li>
+        <li class="list-group-item">{{ task.get_prioryty_display }}</li>
         {% if task.due_date %}
         <li class="list-group-item">{{ task.due_date|date:"d M Y" }}</li>
         {% endif %}
         <li class="list-group-item">{{ task.created_at|date:"d M Y" }}</li>
+        <li class="list-group-item">Автор: {{ task.user }}</li>
     </ul>
 </div>
 <div class="conntainer text-start my-3">
@@ -24,6 +26,7 @@
         {{ comment_form.as_p }}
         <button type="submit" class="btn btn-outline-success">Додати коментар</button>
     </form>
+</div>
 <div class="container text-start my-3 border-3 border-dark">
     <h2>Коментарі:</h2>
     {% for comment in comments %}
@@ -32,8 +35,6 @@
             <img src="{{ comment.media.url }}" alt="Зображення коментаря" style="max-width:100%">
         {% elif comment.media.url|endswith:'.mp4' or comment.media.url|endswith:'.mov' or comment.media.url|endswith:'.avi' or comment.media.url|endswith:'.mkv' %}
             <video src="{{ comment.media.url }}" alt="Відео коментаря" style="max-width:100%" controls></video>
-        {% endif %}
-            <img src="{{ comment.media.url }}" alt="Зображення коментаря" style="max-width: 100%">
         {% endif %}
     {% endfor %}
 </div>

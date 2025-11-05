@@ -21,9 +21,9 @@
 </div>
 
 {% for task in tasks %}
-<div class="row" mb-3>
+<div class="row mb-3">
     <div class="col-sm-6">
-        <div class="card border-3 border-primary">
+        <div class="card border-3 border-primary my-1">
             <div class="card-body">
                 <h5 class="card-title"><a href="{% url 'tasks-detail' task.pk %}">{{ task.name }}</a></h5>
                 <p class="card-text">{{ task.description }}</p>
@@ -33,8 +33,10 @@
                 <p>Дедлайн: {{ task.due_date|date:"d M Y"}}</p>
                 {% endif %}
                 <p>Створенно: {{ task.created_at|date:"d M Y"}}</p>
+                <p>Автор: {{ task.user }}</p>
             </div>
         </div>
     </div>
+</div>
     {% endfor %}
     {% endblock %}
